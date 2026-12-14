@@ -137,7 +137,7 @@ export default function ContactForm({ language = "es" }) {
             {/* Redes sociales */}
             <div className="space-y-4">
               <a
-                href="https://www.linkedin.com/in/erick-inga-calle/"
+                href="https://www.linkedin.com/in/erickinga"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-[#0B1222]/80 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-400/40 hover:bg-[#101B31]"
