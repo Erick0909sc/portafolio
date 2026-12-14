@@ -1,136 +1,174 @@
 "use client";
+
 import { useState } from "react";
 
-export default function Navbar() {
+export default function Navbar({ language = "es", setLanguage }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const toggleMobileMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
+
+  const navItems = {
+    es: [
+      { name: "Inicio", href: "#home" },
+      { name: "Proyectos", href: "#proyectos" },
+      { name: "Sobre mí", href: "#about" },
+      { name: "Contacto", href: "#contacto" },
+    ],
+    en: [
+      { name: "Home", href: "#home" },
+      { name: "Projects", href: "#proyectos" },
+      { name: "About me", href: "#about" },
+      { name: "Contact", href: "#contacto" },
+    ],
   };
 
-  // Navigation items array
-  const navItems = [
-    { name: "Home", href: "#home" },
-    { name: "Sobre Mi", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Proyectos", href: "#proyectos" },
-    { name: "Contáctame", href: "#contacto" },
-  ];
-
-  // Función para desplazarse suavemente a una sección
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  const closeMenu = () => setIsMobileMenuOpen(false);
 
   return (
-    <div>
-      <nav className=" fixed block w-full max-w-screen px-4 py-3 mx-auto bg-white bg-opacity-90   shadow lg:px-8 backdrop-blur-lg backdrop-saturate-150 z-[9999]">
-        <div className="container flex flex-wrap items-center justify-between mx-auto text-slate-800">
-          <a
-            href="#home"
-            className="mr-4 block cursor-pointer py-1.5 text-black hover:text-slate-600 font-bold text-2xl"
-          >
-            Mi Portafolio{" "}
-          </a>
+    <header className="fixed left-0 top-0 z-[999] w-full px-5 py-5 lg:px-10">
+      <nav className="mx-auto flex max-w-[1400px] items-center justify-between">
+        {/* LOGO */}
+        <a
+          href="#home"
+          onClick={closeMenu}
+          className="flex shrink-0 items-center gap-3"
+        >
+          <span className="bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-4xl font-bold leading-none text-transparent">
+            {"</>"}
+          </span>
 
-          <div className="lg:hidden">
-            <button
-              className="relative ml-auto h-6 max-h-[40px] w-6 max-w-[40px] select-none rounded-lg text-center align-middle text-xs font-medium uppercase text-inherit transition-all hover:bg-transparent focus:bg-transparent active:bg-transparent disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-              onClick={toggleMobileMenu}
-              type="button"
+          <span className="text-2xl font-extrabold tracking-tight text-white">
+            ERICK<span className="text-blue-500">.</span>
+          </span>
+        </a>
+
+        {/* NAVEGACIÓN DESKTOP */}
+        <div className="hidden items-center gap-9 lg:flex">
+          {navItems[language].map((item, index) => (
+            <a
+              key={item.href}
+              href={item.href}
+              className={`relative py-2 text-sm font-medium transition-colors duration-300 hover:text-white ${
+                index === 0 ? "text-white" : "text-gray-300"
+              }`}
             >
-              <span className="absolute transform -translate-x-1/2 -translate-y-1/2 top-1/2 left-1/2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-8 h-8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  ></path>
-                </svg>
-              </span>
-            </button>
-          </div>
+              {item.name}
 
-          {/* Mobile Menu */}
-          <div
-            className={`fixed top-0 left-0 min-h-screen w-64 bg-slate-100 shadow-lg transform transition-transform duration-300 ease-in-out ${
-              isMobileMenuOpen ? "translate-x-0" : "-translate-x-full"
-            } lg:hidden z-50`}
-          >
-            <div className="flex flex-row items-center border-b pb-4">
-              <a
-                href="#home"
-                className="cursor-pointer text-black hover:text-slate-600 font-bold text-xl pt-4 ps-4"
-              >
-                Mi Portafolio{" "}
-              </a>
+              {index === 0 && (
+                <span className="absolute -bottom-1 left-0 h-[2px] w-full bg-gradient-to-r from-blue-400 to-cyan-400" />
+              )}
+            </a>
+          ))}
+        </div>
+
+        {/* IDIOMA Y MENÚ MÓVIL */}
+        <div className="flex items-center gap-4">
+          {/* SELECTOR DE IDIOMA */}
+          <div className="flex items-center gap-2 rounded-full border border-indigo-400/30 bg-[#090b19]/70 px-3.5 py-2 backdrop-blur-md">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4 text-indigo-300"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              strokeWidth={1.8}
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"
+              />
+            </svg>
+
+            <div className="flex items-center gap-1.5 text-xs font-semibold">
               <button
-                onClick={toggleMobileMenu}
-                className="absolute top-4 right-4 text-slate-600 hover:text-red-500"
+                onClick={() => setLanguage?.("es")}
+                className={`transition-colors ${
+                  language === "es"
+                    ? "text-white"
+                    : "text-gray-500 hover:text-white"
+                }`}
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-8 h-8"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
+                ES
+              </button>
+
+              <span className="text-gray-600">/</span>
+
+              <button
+                onClick={() => setLanguage?.("en")}
+                className={`transition-colors ${
+                  language === "en"
+                    ? "text-white"
+                    : "text-gray-500 hover:text-white"
+                }`}
+              >
+                EN
               </button>
             </div>
-            <ul className="flex flex-col h-full gap-4 p-4">
-              {navItems.map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-center p-1 text-lg gap-x-2 text-slate-600 hover:text-red-500"
-                >
-                  <button
-                    onClick={() => {
-                      scrollToSection(item.href.replace("#", ""));
-                      toggleMobileMenu(); // Cierra el menú móvil después de hacer clic
-                    }}
-                    className="flex items-center"
-                  >
-                    {item.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
           </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden lg:block">
-            <ul className="flex flex-col gap-2 mt-2 mb-4 lg:mb-0 lg:mt-0 lg:flex-row lg:items-center lg:gap-6">
-              {navItems.map((item, index) => (
-                <li
-                  key={index}
-                  className="flex items-center p-1 text-lg gap-x-2 text-slate-600 hover:text-red-500"
-                >
-                  <button
-                    onClick={() => scrollToSection(item.href.replace("#", ""))}
-                    className="flex items-center"
-                  >
-                    {item.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* BOTÓN MÓVIL */}
+          <button
+            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-white transition hover:bg-white/10 lg:hidden"
+            aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={isMobileMenuOpen}
+          >
+            {isMobileMenuOpen ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+            )}
+          </button>
         </div>
       </nav>
-    </div>
+
+      {/* MENÚ MÓVIL */}
+      <div
+        className={`mx-auto mt-4 max-w-[1400px] overflow-hidden rounded-2xl border border-white/10 bg-[#090b19]/95 shadow-xl backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          isMobileMenuOpen
+            ? "visible max-h-96 py-3 opacity-100"
+            : "invisible max-h-0 py-0 opacity-0"
+        }`}
+      >
+        <div className="flex flex-col gap-1 px-3">
+          {navItems[language].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={closeMenu}
+              className="rounded-xl px-4 py-3 text-sm font-medium text-gray-300 transition hover:bg-white/5 hover:text-white"
+            >
+              {item.name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </header>
   );
 }
